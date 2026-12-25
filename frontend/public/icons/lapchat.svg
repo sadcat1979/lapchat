@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>ЛапЧат</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFC23D"/>
+      <stop offset="0.55" stop-color="#F97316"/>
+      <stop offset="1" stop-color="#D9480F"/>
+    </linearGradient>
+    <linearGradient id="fur" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFF9EA"/>
+      <stop offset="1" stop-color="#FFE2A6"/>
+    </linearGradient>
+  </defs>
+
+  <!-- фон -->
+  <rect width="512" height="512" rx="116" fill="url(#bg)"/>
+  <circle cx="256" cy="236" r="196" fill="#FFFFFF" opacity="0.08"/>
+
+  <!-- тень лапы -->
+  <g transform="translate(0 12)" fill="#7A2E00" opacity="0.28">
+    <g transform="translate(86 230) rotate(-30)"><ellipse rx="46" ry="60"/></g>
+    <g transform="translate(190 138) rotate(-12)"><ellipse rx="50" ry="66"/></g>
+    <g transform="translate(322 138) rotate(12)"><ellipse rx="50" ry="66"/></g>
+    <g transform="translate(426 230) rotate(30)"><ellipse rx="46" ry="60"/></g>
+    <path d="M 256 264 C 292 264 322 278 346 294 C 388 320 420 354 420 394 C 420 430 392 454 360 454 C 334 454 314 442 292 432 C 278 426 266 424 256 424 C 246 424 234 426 220 432 C 198 442 178 454 152 454 C 120 454 92 430 92 394 C 92 354 124 320 166 294 C 190 278 220 264 256 264 Z"/>
+  </g>
+
+  <!-- когти -->
+  <g fill="#3A1D0C">
+    <g transform="translate(86 230) rotate(-30)"><path d="M -11 -58 L 0 -92 L 11 -58 Z"/></g>
+    <g transform="translate(190 138) rotate(-12)"><path d="M -11 -64 L 0 -98 L 11 -64 Z"/></g>
+    <g transform="translate(322 138) rotate(12)"><path d="M -11 -64 L 0 -98 L 11 -64 Z"/></g>
+    <g transform="translate(426 230) rotate(30)"><path d="M -11 -58 L 0 -92 L 11 -58 Z"/></g>
+  </g>
+
+  <!-- пальцы -->
+  <g fill="url(#fur)">
+    <g transform="translate(86 230) rotate(-30)">
+      <ellipse rx="46" ry="60"/>
+      <path d="M -28 26 C -12 36 12 36 28 26" stroke="#3A1D0C" stroke-width="13" stroke-linecap="round" fill="none"/>
+    </g>
+    <g transform="translate(190 138) rotate(-12)">
+      <ellipse rx="50" ry="66"/>
+      <path d="M -30 24 C -12 35 12 35 30 24" stroke="#3A1D0C" stroke-width="14" stroke-linecap="round" fill="none"/>
+    </g>
+    <g transform="translate(322 138) rotate(12)">
+      <ellipse rx="50" ry="66"/>
+      <path d="M -30 24 C -12 35 12 35 30 24" stroke="#3A1D0C" stroke-width="14" stroke-linecap="round" fill="none"/>
+    </g>
+    <g transform="translate(426 230) rotate(30)">
+      <ellipse rx="46" ry="60"/>
+      <path d="M -28 26 C -12 36 12 36 28 26" stroke="#3A1D0C" stroke-width="13" stroke-linecap="round" fill="none"/>
+    </g>
+  </g>
+
+  <!-- подушечка -->
+  <path fill="url(#fur)" d="M 256 264 C 292 264 322 278 346 294 C 388 320 420 354 420 394 C 420 430 392 454 360 454 C 334 454 314 442 292 432 C 278 426 266 424 256 424 C 246 424 234 426 220 432 C 198 442 178 454 152 454 C 120 454 92 430 92 394 C 92 354 124 320 166 294 C 190 278 220 264 256 264 Z"/>
+
+  <!-- тигриные полосы на подушечке -->
+  <g fill="none" stroke="#3A1D0C" stroke-linecap="round">
+    <path d="M 256 276 C 261 298 261 322 256 350" stroke-width="19"/>
+    <path d="M 214 292 C 222 310 224 330 222 352" stroke-width="14"/>
+    <path d="M 298 292 C 290 310 288 330 290 352" stroke-width="14"/>
+    <path d="M 138 382 C 152 390 162 402 168 418" stroke-width="13"/>
+    <path d="M 374 382 C 360 390 350 402 344 418" stroke-width="13"/>
+  </g>
+</svg>

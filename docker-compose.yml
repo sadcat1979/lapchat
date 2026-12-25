@@ -1,0 +1,50 @@
+services:
+  backend:
+    build:
+      context: ./backend
+    container_name: lapchat-backend
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: 3000
+      # Persist the SQLite database and uploaded files in a named volume.
+      DATA_DIR: /data
+      # CHANGE THESE BEFORE EXPOSING THE SERVER!
+      JWT_SECRET: ${JWT_SECRET:-change-me-in-production}
+      ADMIN_LOGIN: ${ADMIN_LOGIN:-admin}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-admin12345}
+      COMPANY_NAME: ${COMPANY_NAME:-Моя компания}
+      MAX_FILE_SIZE_MB: ${MAX_FILE_SIZE_MB:-200}
+      # Maximum size of an uploaded backup archive (import).
+      MAX_BACKUP_SIZE_MB: ${MAX_BACKUP_SIZE_MB:-2048}
+      # Optional: external STUN/TURN for WebRTC across networks, e.g.
+      # ICE_SERVERS: '[{"urls":["stun:stun.l.google.com:19302"]}]'
+      ICE_SERVERS: ${ICE_SERVERS:-}
+      # Optional LDAP/Active Directory integration point (see README).
+      LDAP_ENABLED: ${LDAP_ENABLED:-false}
+    volumes:
+      - lapchat-data:/data
+    expose:
+      - "3000"
+    networks:
+      - messenger
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: lapchat-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "${HTTP_PORT:-8080}:80"
+    networks:
+      - messenger
+
+volumes:
+  lapchat-data:
+
+networks:
+  messenger:
+    driver: bridge
